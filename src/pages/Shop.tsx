@@ -18,6 +18,23 @@ const photos = [
 
 const titles = ["XYZAB", "PQRSSDTA", "MNOPQKL", "CDEF"];
 
+const options = [
+  {
+    color: ["white", "red", "black"],
+    sleeves: ["long", "short"],
+  },
+  {
+    color: ["white", "red", "black"],
+  },
+  {
+    color: ["white", "red", "black"],
+    sleeves: ["long", "short"],
+  },
+  {
+    color: ["white", "red", "black"],
+  },
+];
+
 export default function Shop() {
   const [dir, setDir] = useState<boolean>(false);
   const [opt, setOpt] = useState<boolean>(false);
@@ -32,7 +49,7 @@ export default function Shop() {
     setIndex((current) => (current - 1 + photos.length) % photos.length);
     setDir(() => false);
   };
-  const toClose = async () => {
+  const toClose = () => {
     setOpt(false);
   };
   // const x = useMotionValue(50);
@@ -119,13 +136,22 @@ export default function Shop() {
         Add to cart
       </button>
       {/* title */}
-      <div className="absolute text-center top-[84vh] left-1/2 -translate-1/2 w-[78vw] h-[8vh] flex items-center justify-center">
-        <AutoFitText text={titles[index]} className="text-cred" />
-      </div>
+      <motion.div
+        layout
+        className="absolute text-center left-1/2 -translate-1/2 w-[78vw] h-[8vh] flex items-center justify-center"
+        style={{
+          top: opt ? "35vh" : "84vh",
+          color: opt ? "var(--color-cblack)" : "var(--color-cred)",
+        }}
+        animate={{ scale: opt ? 1.45 : 1 }}
+      >
+        <AutoFitText text={titles[index]} className="" />
+      </motion.div>
 
       {/* Option pop up */}
-
-      {opt && <ItemOption toClose={toClose} />}
+      <AnimatePresence>
+        {opt && <ItemOption toClose={toClose} option={options[index]} />}
+      </AnimatePresence>
     </div>
   );
 }
