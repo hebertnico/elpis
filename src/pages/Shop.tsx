@@ -20,17 +20,21 @@ const titles = ["XYZAB", "PQRSSDTA", "MNOPQKL", "CDEF"];
 
 const options = [
   {
+    name: "Uno",  
     color: ["white", "red", "black"],
     sleeves: ["long", "short"],
   },
   {
+    name: "Dos",
     color: ["white", "red", "black"],
   },
   {
+    name: "Tres",
     color: ["white", "red", "black"],
     sleeves: ["long", "short"],
   },
   {
+    name: "Cinque",
     color: ["white", "red", "black"],
   },
 ];

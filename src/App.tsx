@@ -2,7 +2,7 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import Home from "./pages/Home";
-import Shop from "./pages/Shop";
+import Shop from "./pages/Shop2";
 import { AnimatePresence, motion } from "motion/react";
 import CartButton from "./components/CartButton";
 import Cart from "./pages/Cart";
@@ -32,19 +32,21 @@ function App() {
   };
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden">
-      <div className="absolute bottom-4 right-4 z-100">
+    <div className="relative h-full w-screen">
+      <div className="fixed top-0 left-0 w-screen h-[10vw] bg-blaze z-100">ludico</div>
+      <div className="fixed bottom-4 right-4 z-100">
         <Navbar onNavigate={goTo} />
       </div>
-      <div className="absolute bottom-4 left-4 z-90">
+      <div className="fixed bottom-4 left-4 z-90">
         <CartButton onNavigate={goTo} />
       </div>
-      <Routes>
+        <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/shipping" element={<Shipping />} />
       </Routes>
+      
       <AnimatePresence>
         {overlayVisible && (
           <>
